@@ -1,0 +1,28 @@
+{
+  "name": "tubetube",
+  "version": "1.0.0",
+  "description": "Command line tool for TubeTube — create AI videos, track progress and download them from your terminal.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://www.tubetube.io",
+  "bin": {
+    "tubetube": "bin/tubetube.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "tubetube",
+    "ai-video",
+    "video-generator",
+    "cli"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
