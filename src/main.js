@@ -168,13 +168,12 @@ export async function run(argv) {
 
   if (parsed.values.help) return printCommandHelp(name);
 
-  // Résolution du préfixe d'id AVANT la commande : une seule implémentation
-  // pour get/watch/download/assets/delete.
-  if (command.resolvesId && parsed.positionals[0]) {
-    parsed.positionals[0] = await videos.resolveId(parsed.positionals[0]);
-  }
-
   try {
+    // Résolution du préfixe d'id AVANT la commande : une seule implémentation
+    // pour get/watch/download/assets/delete. DANS le try, pour que son échec
+    // se présente comme les autres (✗ en texte, objet error en -o json).
+    if (command.resolvesId && parsed.positionals[0])
+      parsed.positionals[0] = await videos.resolveId(parsed.positionals[0]);
     await command.run(parsed.values, parsed.positionals);
   } catch (e) {
     handleError(e, parsed.values);

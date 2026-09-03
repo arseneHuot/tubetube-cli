@@ -29,7 +29,15 @@ export async function list(values) {
   });
   if (wantsJson(values)) return json(res);
   if (res.videos.length === 0) {
-    out(c.gray("No videos yet. Create one with `tubetube create --title \"…\" --lyrics-file song.txt`."));
+    // Distinguer « aucune vidéo » de « aucune vidéo QUI CORRESPOND » : sinon on
+    // annonce un compte vide à quelqu'un qui a simplement filtré trop fin.
+    out(
+      c.gray(
+        values.status
+          ? `No video with status "${values.status}". Try \`tubetube list\` without --status.`
+          : 'No videos yet. Create one with `tubetube create --title "…" --lyrics-file song.txt`.'
+      )
+    );
     return;
   }
   table(

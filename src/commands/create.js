@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { api, ApiError } from "../api.js";
 import { wantsJson } from "../args.js";
 import { c, json, out } from "../ui.js";
-import { watch, download } from "./videos.js";
+import { watch, download, resolveId } from "./videos.js";
 
 /**
  * `tubetube create` — construit `params`, chiffre le coût, puis lance.
@@ -77,12 +77,14 @@ async function buildParams(values, positionals) {
   if (values["params-file"]) {
     base = JSON.parse(await readFile(values["params-file"], "utf8"));
   } else if (values.from) {
-    const source = await api.getVideo(values.from);
+    // Même tolérance que les commandes positionnelles : `tubetube list`
+    // n'affiche que 8 caractères, on ne va pas exiger l'uuid complet ici.
+    const source = await api.getVideo(await resolveId(values.from));
     base = { ...(source.params ?? {}) };
-    // Ces champs décrivent un rendu passé, pas une intention : les recopier
-    // ferait rejouer un upload qui n'appartient plus au nouveau job.
-    delete base.sourceAudioPath;
-    delete base.sourceAudioDuration;
+    // `sourceAudioPath` est CONSERVÉ : sur une recette bâtie autour d'un mp3
+    // uploadé (audioSource upload / upload_cover), le retirer produirait une
+    // recette invalide. Le fichier appartient au même compte, et le serveur
+    // revérifie cette appartenance au lancement.
   }
 
   // 2) Texte : --lyrics, --lyrics-file, ou l'entrée standard (`cat song.txt | tubetube create`).
