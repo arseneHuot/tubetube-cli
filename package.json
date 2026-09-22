@@ -5,13 +5,21 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://www.tubetube.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arseneHuot/tubetube-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arseneHuot/tubetube-cli/issues"
+  },
   "bin": {
     "tubetube": "bin/tubetube.js"
   },
   "files": [
     "bin",
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18.17"
@@ -20,7 +28,15 @@
     "tubetube",
     "ai-video",
     "video-generator",
-    "cli"
+    "cli",
+    "ai-video-generator",
+    "text-to-video",
+    "lyrics-to-video",
+    "story-to-video",
+    "kling",
+    "veo",
+    "suno",
+    "elevenlabs"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
