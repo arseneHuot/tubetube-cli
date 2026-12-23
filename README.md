@@ -9,6 +9,31 @@ npx tubetube create --title "Counting song" --style "Pixar-style 3D" \
     --lyrics-file song.txt --scene-duration 5 --wait --download
 ```
 
+## About TubeTube
+
+[TubeTube](https://www.tubetube.io) is an AI video generator that turns song
+lyrics or a short story into a finished, edited multi-scene video in one run.
+Suno V6 or ElevenLabs Music composes and sings the song, or ElevenLabs narrates
+the story. The text is storyboarded to the timing of the audio, scene images are
+generated in sequence so the characters stay consistent (up to 5 reference
+images), and each scene is animated by one of 15 selectable video engines
+(Magi-2, Kling 2.5, 2.6 and 3, Google Veo 3.1, Gemini Omni Flash, Seedance 2,
+Hailuo 2.3) in one of 113 visual styles. You get an MP4 in 16:9 or 9:16 at the
+engine's resolution (720p to 1080p), plus every scene image, clip and audio
+file.
+
+- A finished video takes about 13 minutes to generate (median of 1,372 videos,
+  15 October to 13 December 2026).
+- A 2-3 minute video cost a median 904 credits, about $10 at the base rate of
+  $0.011 per credit (265 videos, same period). Magi-2 costs more: 16 credits
+  per second of video.
+- Plans start at $22/month for 2,000 credits. In most countries, new accounts
+  get 1,000 credits at signup, valid for 7 days, with no card required; they
+  aren't granted everywhere (in India, a one-off $4 pack of 1,000 credits
+  replaces them).
+
+The CLI and the web app use the same pipeline and the same credits.
+
 ## Installation
 
 No installation needed — `npx tubetube <command>` always runs the latest
@@ -61,7 +86,7 @@ Useful options (`tubetube help create` lists them all):
 | `--format` | `16:9` (default) or `9:16` for shorts |
 | `--style` | Visual style name — see `tubetube styles` |
 | `--engine` | Video engine — see `tubetube engines` |
-| `--scene-duration` | Seconds per scene. **5 keeps the visuals on the beat**; 10 makes them lag behind fast lyrics |
+| `--scene-duration` | Seconds per scene. Default: 10, or the engine's own default when it has no 10-second clips. 5 changes the picture twice as often, which suits fast lyrics, and costs a little more |
 | `--duration` | Target length of the finished video, in seconds |
 | `--dry-run` | Print the credit cost and stop |
 | `--wait` | Follow progress until the video is ready |
@@ -92,8 +117,9 @@ subscribing removes it from every video you have already made.
 
 ## Scripting
 
-Every command accepts `-o json` (or `--json`) and exits non-zero on failure,
-including when a generation fails.
+Output is text by default. Every command that returns data prints JSON with
+`-o json` (or `--json`), and every command exits non-zero on failure, including
+when a generation fails.
 
 ```bash
 id=$(tubetube create --title "Nightly" --style "Soft 3D render" \
@@ -127,7 +153,9 @@ tubetube completion fish > ~/.config/fish/completions/tubetube.fish
 
 ## API
 
-The CLI is a thin client over the public API; every command maps to one call.
+The CLI is a thin client over the public API: the commands that talk to
+TubeTube use the endpoints below (`create` asks for a quote before it launches
+anything).
 
 | Endpoint | Purpose |
 | --- | --- |

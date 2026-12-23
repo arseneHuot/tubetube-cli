@@ -4,7 +4,7 @@
   "description": "Command line tool for TubeTube — create AI videos, track progress and download them from your terminal.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://www.tubetube.io",
+  "homepage": "https://www.tubetube.io/cli",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/arseneHuot/tubetube-cli.git"

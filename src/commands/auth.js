@@ -36,7 +36,7 @@ export async function login(values) {
 
   writeConfig({ apiKey: key });
   if (wantsJson(values)) return json({ loggedIn: true, email: me.email, plan: me.plan });
-  out(`${c.green("✓")} Logged in as ${c.bold(me.email ?? "your account")} (${me.plan} plan)`);
+  out(`${c.green("✓")} Logged in as ${c.bold(me.email ?? "your account")} (${me.planName ?? me.plan} plan)`);
   out(c.gray(`  Key stored in ${CONFIG_FILE} (readable by you only).`));
 }
 
@@ -50,7 +50,7 @@ export async function whoami(values) {
   const me = await api.me();
   if (wantsJson(values)) return json(me);
   out(`${c.bold(me.email ?? "-")}`);
-  out(`  plan     ${me.plan}`);
+  out(`  plan     ${me.planName ?? me.plan}`);
   out(`  credits  ${c.bold(me.credits.toLocaleString("en-US"))}`);
   out(
     `  exports  ${me.watermarkFreeDownloads ? c.green("watermark-free") : c.yellow("watermarked (free plan)")}`

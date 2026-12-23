@@ -49,7 +49,7 @@ const COMMANDS = {
       "  --style <name>          Visual style — see `tubetube styles`",
       "  --style-text <prompt>   Free-form visual style instead of a preset",
       "  --engine <id>           Video engine — see `tubetube engines`",
-      "  --scene-duration <s>    Seconds per scene (5 keeps visuals on the beat)",
+      "  --scene-duration <s>    Seconds per scene (default 10; 5 suits fast lyrics)",
       "  --duration <s>          Target length of the finished video",
       "  --music-style <text>    Musical direction for the generated song",
       "  --voice <id>            ElevenLabs voice id for narration",
@@ -87,7 +87,7 @@ const COMMANDS = {
     spec: { options: ["asset", "output-dir"], flags: ["all", "url-only"] },
     usage: "tubetube download <video-id> [--all] [--output-dir ./out]",
     help: [
-      "  --asset <what>          video (default) | archive | all",
+      "  --asset <what>          video (default) | all  (archive: alias of all)",
       "  --all                   Same as --asset all: every scene, image and audio file",
       "  --output-dir <dir>      Where to save (default: current folder)",
       "  --url-only              Print signed URLs instead of downloading",
